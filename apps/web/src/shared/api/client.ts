@@ -47,14 +47,14 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   try {
     response = await fetch(`${apiBaseUrl}${path}`, { ...init, headers });
   } catch {
-    throw new ApiClientError("The API could not be reached.", "api_unavailable", true);
+    throw new ApiClientError("API 서버에 연결할 수 없습니다.", "api_unavailable", true);
   }
   const payload = (await response.json().catch(() => null)) as
     | { error?: { code?: string; message?: string; retryable?: boolean } }
     | null;
   if (!response.ok) {
     throw new ApiClientError(
-      payload?.error?.message ?? "The request failed.",
+      payload?.error?.message ?? "요청이 실패했습니다.",
       payload?.error?.code,
       payload?.error?.retryable,
     );

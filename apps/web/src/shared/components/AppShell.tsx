@@ -5,7 +5,7 @@ import { isFixtureMode } from "../api/client";
 import styles from "./AppShell.module.css";
 
 const navigation = [
-  { to: "/connect", icon: "↗", label: "Connect" },
+  { to: "/connect", icon: "↗", label: "연결" },
   { to: "/memory", icon: "▤", label: "Project Memory" },
   { to: "/graph", icon: "⌘", label: "Knowledge Graph" },
 ];
@@ -18,11 +18,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className={styles.mark} aria-hidden="true">AM</span>
           <span>
             <strong>Alignment Memory</strong>
-            <small>Evidence-backed project context</small>
+            <small>근거 기반 프로젝트 컨텍스트</small>
           </span>
         </NavLink>
         <div className={styles.topbarMeta}>
-          {isFixtureMode ? <span className={styles.fixture}>◆ Fixture data</span> : null}
+          {isFixtureMode ? <span className={styles.fixture}>◆ 픽스처 데이터</span> : null}
           <span className={styles.identity} aria-label="Signed in profile">
             KG
           </span>
@@ -30,7 +30,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
       <div className={styles.workspace}>
         <aside className={styles.sidebar}>
-          <p className={styles.navLabel}>Workspace</p>
+          <p className={styles.navLabel}>워크스페이스</p>
           <nav aria-label="Primary navigation">
             {navigation.map((item) => (
               <NavLink
@@ -46,7 +46,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className={styles.repositoryCard}>
             <span className={styles.repositoryIcon} aria-hidden="true">⌂</span>
             <span>
-              <small>Active repository</small>
+              <small>활성 저장소</small>
               <strong>alignment-memory-demo</strong>
             </span>
           </div>

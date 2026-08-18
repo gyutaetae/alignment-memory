@@ -7,7 +7,7 @@ import { App } from "./App";
 import { getFixtureMutationLog, resetFixtureApi } from "./shared/api/fixture";
 
 const alignmentPath = "/alignments/40000000-0000-0000-0000-000000000001";
-const exactQuote = "Browser extensions are out of scope for the MVP.";
+const exactQuote = "브라우저 확장 기능은 MVP 범위에 포함되지 않습니다.";
 
 function renderApp(path: string) {
   const queryClient = new QueryClient({
@@ -50,11 +50,11 @@ describe("React desktop product surface", () => {
     renderApp(alignmentPath);
 
     expect(await screen.findByRole("heading", { name: "Alignment Diff" })).toBeVisible();
-    expect(screen.queryByRole("link", { name: /open original source url/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /원본 소스 url 열기/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Reveal source evidence" }));
+    fireEvent.click(screen.getByRole("button", { name: "소스 근거 보기" }));
 
-    const sourceLink = await screen.findByRole("link", { name: /open original source url/i });
+    const sourceLink = await screen.findByRole("link", { name: /원본 소스 url 열기/i });
     expect(sourceLink).toHaveAttribute("href", expect.stringContaining("github.com"));
     expect(sourceLink.closest("div")).toHaveTextContent(exactQuote);
   });
@@ -63,11 +63,11 @@ describe("React desktop product surface", () => {
     renderApp("/graph?focus=50000000-0000-0000-0000-000000000002");
 
     expect(await screen.findByRole("heading", { name: "Knowledge Graph" })).toBeVisible();
-    const taskNode = await screen.findByText("Add extension synchronization");
+    const taskNode = await screen.findByText("확장 동기화 기능 추가");
     fireEvent.click(taskNode);
 
-    expect(await screen.findByRole("heading", { name: "Add extension synchronization" })).toBeVisible();
-    expect(screen.getByRole("link", { name: /open alignment diff/i })).toBeVisible();
+    expect(await screen.findByRole("heading", { name: "확장 동기화 기능 추가" })).toBeVisible();
+    expect(screen.getByRole("link", { name: /alignment diff 열기/i })).toBeVisible();
   });
 
   test("shows original evidence inside Context Passport only after its toggle", async () => {
@@ -77,7 +77,7 @@ describe("React desktop product surface", () => {
     expect(within(passport).queryByText(exactQuote)).not.toBeInTheDocument();
 
     const originalToggle = await within(passport).findByRole("checkbox", {
-      name: "Show original evidence in Passport",
+      name: "Passport에 원문 근거 표시",
     });
     fireEvent.click(originalToggle);
 
@@ -87,20 +87,20 @@ describe("React desktop product surface", () => {
   test("submits Handshake and Override through separate forms and requests", async () => {
     renderApp(alignmentPath);
 
-    const handshakeButton = await screen.findByRole("button", { name: "Record Handshake" });
-    const overrideButton = screen.getByRole("button", { name: "Submit Override" });
+    const handshakeButton = await screen.findByRole("button", { name: "Handshake 기록" });
+    const overrideButton = screen.getByRole("button", { name: "Override 제출" });
     expect(handshakeButton.closest("form")).not.toBe(overrideButton.closest("form"));
 
     fireEvent.click(handshakeButton);
     await waitFor(() => expect(getFixtureMutationLog()).toEqual(["handshake"]));
-    expect(await screen.findByText(/handshake recorded as append-only evidence/i)).toBeVisible();
+    expect(await screen.findByText(/handshake가 append-only 근거로 기록되었습니다/i)).toBeVisible();
 
-    fireEvent.change(screen.getByLabelText(/override reason/i), {
+    fireEvent.change(screen.getByLabelText(/override 사유/i), {
       target: { value: "The proposed change is documentation-only and does not add extension sync." },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Submit Override" }));
+    fireEvent.click(screen.getByRole("button", { name: "Override 제출" }));
 
     await waitFor(() => expect(getFixtureMutationLog()).toEqual(["handshake", "override"]));
-    expect(await screen.findByText(/override recorded without deleting prior evidence/i)).toBeVisible();
+    expect(await screen.findByText(/이전 근거를 삭제하지 않고 override가 기록되었습니다/i)).toBeVisible();
   });
 });
